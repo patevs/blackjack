@@ -7,6 +7,7 @@
 	"repository": "https://github.com/patevs/blackjack.git",
 	"scripts": {
 		"start": "node index.js",
+		"lint": "xo",
 		"test": "xo && ava",
 		"updates": "npx ncu",
 		"release": "npx np --no-publish --no-tests"
