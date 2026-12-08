@@ -23,7 +23,7 @@
 		"eslint-config-prettier": "^10.1.9",
 		"eslint-plugin-prettier": "^5.5.7",
 		"prettier": "^3.10.2",
-		"xo": "^0.60.0"
+		"xo": "^5.0.1"
 	},
 	"eslint": {
 		"extends": [
