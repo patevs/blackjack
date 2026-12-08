@@ -8,7 +8,7 @@
 	"scripts": {
 		"start": "node index.js",
 		"lint": "xo",
-		"test": "xo && ava",
+		"test": "ava",
 		"updates": "npx ncu",
 		"release": "npx np --no-publish --no-tests"
 	},
