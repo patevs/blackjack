@@ -1,6 +1,6 @@
-/**
- *  * test.js
- */
+// tests/test.js
+
+// import test from 'node:test';
 
 // var assert = require('assert');
 import assert from 'node:assert/strict'; // ESM
@@ -16,14 +16,18 @@ import test from 'ava';
 // import blackjack from '../index.js';
 
 // Deck of Cards
-// const doc = require('../src/Deck');
-import * as doc from '../src/Deck.js';
-// import randomizedDeck from '../src/Deck.js';
+// const doc = require('../src/deck');
+import * as doc from '../src/deck.js';
+// import randomizedDeck from '../src/deck.js';
 
+// import { Hand } from '../src/hand.js';
+
+// Example test case:
 // test('foo', t => {
 // 	t.pass();
 // });
 
+// Example asynchronous test case:
 // test('bar', async t => {
 // 	const bar = Promise.resolve('bar');
 // 	t.is(await bar, 'bar');
@@ -39,6 +43,18 @@ test('test title', t => {
 	});
 
 	t.is(blackjack('unicorns'), 'unicorns & rainbows');
+});
+*/
+
+/*
+test('Ace should count as 1 when hand exceeds 21', () => {
+  const hand = new Hand();
+
+  hand.addCard({ rank: 'ACE', value: 11 });
+  hand.addCard({ rank: 'KING', value: 10 });
+  hand.addCard({ rank: '5', value: 5 });
+
+  assert.equal(hand.calculateScore(), 16);
 });
 */
 
