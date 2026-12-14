@@ -2,11 +2,19 @@
 
 'use-strict'
 
+// Card representation:
+// {
+//   suit: 'HEARTS',
+//   rank: 'ACE',
+//   value: 11
+// }
+
 // CARD CLASS
 class Card {
-  constructor(rank, suit) {
-    this.rank = rank;
+  constructor(suit, rank) {
     this.suit = suit;
+    this.rank = rank;
+    // this.value = value;
   }
 }
 
