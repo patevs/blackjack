@@ -11,8 +11,8 @@
 // IMPORTS //
 
 // https://github.com/sindresorhus/boxen
-const boxen = require('boxen');
-// import boxen from "boxen";
+// const boxen = require('boxen');
+import boxen from 'boxen';
 
 // import stringWidth from 'string-width';
 
@@ -234,9 +234,11 @@ class Dealer extends Player {
 
 // EXPORTS //
 
-module.exports = {
-  Player,
-  Dealer
-};
+// module.exports = {
+//   Player,
+//   Dealer
+// };
+// export default { Player, Dealer };
+export { Player, Dealer };
 
 // EOF //
