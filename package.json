@@ -5,6 +5,7 @@
 	"author": "patevs",
 	"license": "MIT",
 	"repository": "https://github.com/patevs/blackjack.git",
+	"type": "module",
 	"scripts": {
 		"start": "node index.js",
 		"lint": "xo",
