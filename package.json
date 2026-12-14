@@ -1,7 +1,7 @@
 {
 	"name": "blackjack",
 	"version": "0.10.0",
-	"description": "blackjack",
+	"description": "Console-based Blackjack game built with Node.js",
 	"author": "patevs",
 	"license": "MIT",
 	"repository": "https://github.com/patevs/blackjack.git",
