@@ -107,6 +107,15 @@ const shuffleDeck = (deck) => {
   return deck
 };
 
+// Deck class.
+// Handles deck creation, shuffling and drawing.
+// class Deck {
+//   constructor() {}
+//   createDeck() {}
+//   shuffle() {}
+//   drawCard() {}
+// }
+
 // EXPORTS //
 
 // randomizedDeck()  --uncomment for testing (when using node index.js)
