@@ -10,7 +10,7 @@
 		"lint": "xo",
 		"test": "ava",
 		"updates": "npx ncu",
-		"release": "npx np --no-publish --no-tests"
+		"release": "npx np"
 	},
 	"dependencies": {
 		"boxen": "^5.1.2",
