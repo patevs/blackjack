@@ -18,11 +18,14 @@
 // import boxen from "boxen";
 
 // Deck of cards
-const doc = require('./deck');
+// const doc = require('./deck');
+import * as doc from '../src/deck.js';
+// import randomizedDeck from '../src/deck.js';
 
 // Player model
-const Dealer = require('./player').Dealer;
-const Player = require('./player').Player;
+// const Dealer = require('./player').Dealer;
+// const Player = require('./player').Player;
+import { Dealer, Player } from './player.js';
 
 // Game class.
 // Responsible for coordinating the game.
@@ -76,9 +79,15 @@ class Game {
 
 // EXPORTS //
 
-module.exports = {
-  Game
-};
-// export default { Game };
+// Named exports: Multiple per file; import names must match exactly
+// export { add } / import { add } from './math.js'
+// Default export: At most one per module; imported under any name
+// export default fn / import anything from './file.js'
+
+// module.exports = {
+//   Game
+// };
+// export default Game;
+export { Game };
 
 // EOF //
