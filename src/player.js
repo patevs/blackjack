@@ -137,9 +137,12 @@ function drawHand(cards) {
 
 // PLAYER CLASS //
 
+// Player class.
+// Represents the player and dealer.
 class Player {
   constructor() {
-    this._hand = [];
+    // this.name = name;
+    this._hand = []; // new Hand();
     // this._actions = [];
     // this._history = [];
   }
@@ -201,6 +204,11 @@ class Player {
     console.log(drawCard("10", "hearts"));
     */
   }
+  // hit(deck) {}
+  // stand() {}
+  // getScore() {}
+  // hasBlackjack() {}
+  // isBust() {}
 }
 
 // DEALER CLASS //
