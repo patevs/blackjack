@@ -120,9 +120,11 @@ const shuffleDeck = (deck) => {
 
 // randomizedDeck()  --uncomment for testing (when using node index.js)
 
-module.exports = {
-  randomizedDeck:randomizedDeck
-}
+// module.exports = {
+//   randomizedDeck:randomizedDeck
+// }
 // export const randomizedDeck = randomizedDeck;
+// export default randomizedDeck;
+export { randomizedDeck };
 
 // EOF //
