@@ -10,6 +10,9 @@
 
 // IMPORTS //
 
+// import readline from 'node:readline/promises';
+// import { stdin, stdout } from 'node:process';
+
 // https://github.com/sindresorhus/boxen
 // const boxen = require('boxen');
 // import boxen from "boxen";
@@ -21,8 +24,9 @@ const doc = require('./deck');
 const Dealer = require('./player').Dealer;
 const Player = require('./player').Player;
 
-// GAME CLASS //
-
+// Game class.
+// Responsible for coordinating the game.
+// Handles game orchestration and round management.
 class Game {
   constructor() {
     this._deck = doc.randomizedDeck();
@@ -56,7 +60,18 @@ class Game {
   playHand() {
     // console.log("Playing Hand...");
     // console.log(boxen('unicorn', {padding: 1, margin: 1, borderStyle: 'double'}));
+    // const rl = readline.createInterface({
+    //   input: stdin,
+    //   output: stdout
+    // });
+    // const answer = await rl.question('Hit or stand? ');
   }
+  // start() {}
+  // startRound() {}
+  // playerTurn() {}
+  // dealerTurn() {}
+  // determineWinner() {}
+  // endRound() {}
 }
 
 // EXPORTS //
