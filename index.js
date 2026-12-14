@@ -6,9 +6,12 @@
 
 // IMPORTS //
 
+// const clear = require('clear');
+// import clear from 'clear';
+
 // https://github.com/chalk/chalk
-const chalk = require('chalk'); // CJS
-// import chalk from 'chalk'; // ESM
+// const chalk = require('chalk'); // CJS
+import chalk from 'chalk'; // ESM
 
 // Deck-o-cards
 // const doc = require('./src/deck');
@@ -19,8 +22,9 @@ const chalk = require('chalk'); // CJS
 // const Player = require('./src/player').Player;
 
 // Game model
-const Game = require('./src/Game').Game;
+// const Game = require('./src/Game').Game;
 // import Game from './src/game.js';
+import { Game } from './src/game.js';
 
 // CONSTANTS //
 
@@ -37,7 +41,7 @@ const title = chalk.bold.green;
 
 (() => {
   //
-  require('clear')();
+  // require('clear')();
   // console.log("\n --- BLACKJACK --- \n");
   log("\n --- " + title("BLACKJACK") + " --- \n");
   // Create new game
