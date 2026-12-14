@@ -25,6 +25,10 @@
 ```md
 .
 ├── src                  # Project source code
+│   ├── game.js          # Game orchestration and round management
+│   ├── deck.js          # Deck creation, shuffling and drawing
+│   └── player.js        # Player and dealer representation
+├── tests                # Unit test cases
 ├── .editorconfig        # Editor configuration
 ├── .gitignore           # Git ignore rules
 ├── .np-config.json      # NPM publish (np) configuration
