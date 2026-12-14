@@ -1,7 +1,5 @@
 // src/deck.js
 
-'use-strict'
-
 // // Frozen object enum — immutable and self-documenting
 // Object.freeze({});
 
@@ -107,14 +105,72 @@ const shuffleDeck = (deck) => {
   return deck
 };
 
+const SUITS = ['HEARTS', 'DIAMONDS', 'CLUBS', 'SPADES'];
+
+const RANKS = [
+  '2', '3', '4', '5', '6', '7', '8', '9', '10',
+  'JACK', 'QUEEN', 'KING', 'ACE'
+];
+
 // Deck class.
 // Handles deck creation, shuffling and drawing.
-// class Deck {
-//   constructor() {}
-//   createDeck() {}
-//   shuffle() {}
-//   drawCard() {}
-// }
+//
+// The Deck class has four primary responsibilities:
+// 1. Generate a standard 52-card deck.
+// 2. Shuffle the cards.
+// 3. Draw cards from the deck.
+// 4. Report the number of remaining cards.
+class Deck {
+  constructor(random = Math.random) {
+    // `random` is injectable, making shuffle
+    // behaviour easier to test deterministically.
+    this.random = random;
+    this.cards = this.createDeck();
+  }
+  // Generates the deck
+  createDeck() {
+    const cards = [];
+    for (const suit of SUITS) {
+      for (const rank of RANKS) {
+        let value;
+
+        if (rank === 'ACE') {
+          value = 11;
+        } else if (['JACK', 'QUEEN', 'KING'].includes(rank)) {
+          value = 10;
+        } else {
+          value = Number(rank);
+        }
+
+        cards.push({ suit, rank, value });
+      }
+    }
+    return cards;
+  }
+  // Modifies the existing deck and
+  // returns `this` for method chaining.
+  shuffle() {
+    // Fisher-Yates shuffle
+    for (let i = this.cards.length - 1; i > 0; i--) {
+      const j = Math.floor(this.random() * (i + 1));
+
+      [this.cards[i], this.cards[j]] =
+        [this.cards[j], this.cards[i]];
+    }
+    return this;
+  }
+  // Removes the top card using `pop()`.
+  drawCard() {
+    if (this.cards.length === 0) {
+      throw new Error('Cannot draw from an empty deck.');
+    }
+    return this.cards.pop();
+  }
+  // Returns the number of remaining cards in the deck.
+  get remainingCards() {
+    return this.cards.length;
+  }
+}
 
 // EXPORTS //
 
@@ -125,6 +181,6 @@ const shuffleDeck = (deck) => {
 // }
 // export const randomizedDeck = randomizedDeck;
 // export default randomizedDeck;
-export { randomizedDeck };
+export { Deck, randomizedDeck };
 
 // EOF //
