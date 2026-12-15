@@ -6,15 +6,14 @@
  *  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
  */
 
-'use-strict'
-
 // IMPORTS //
 
 // https://github.com/sindresorhus/boxen
 // const boxen = require('boxen');
 import boxen from 'boxen';
-
 // import stringWidth from 'string-width';
+
+import { Hand } from './hand.js';
 
 const ANSI = {
   red: '\x1b[31m',
@@ -139,10 +138,16 @@ function drawHand(cards) {
 
 // Player class.
 // Represents the player and dealer.
+// The Player class represents a participant in the game.
 class Player {
-  constructor() {
-    // this.name = name;
+  constructor(name) {
+    // Player's display name
+    this.name = name;
     this._hand = []; // new Hand();
+    // Instance of Hand
+    this.hand = new Hand();
+    // Whether the player has finished their turn
+    this.hasStood = false;
     // this._actions = [];
     // this._history = [];
   }
@@ -204,11 +209,39 @@ class Player {
     console.log(drawCard("10", "hearts"));
     */
   }
-  // hit(deck) {}
-  // stand() {}
-  // getScore() {}
-  // hasBlackjack() {}
-  // isBust() {}
+  // Draw a card.
+  hit(deck) {
+    if (this.hasStood) {
+      throw new Error('Player has already stood.');
+    }
+    if (this.isBust()) {
+      throw new Error('Player has already busted.');
+    }
+    const card = deck.drawCard();
+    this.hand.addCard(card);
+    return card;
+  }
+  // Finish the player's turn
+  stand() {
+    this.hasStood = true;
+  }
+  // Returns the current hand score
+  getScore() {
+    return this.hand.calculateScore();
+  }
+  // Check for natural Blackjack
+  hasBlackjack() {
+    return this.hand.isBlackjack();
+  }
+  // Check whether score exceeds 21
+  isBust() {
+    return this.hand.isBust();
+  }
+  // Reset the player for a new round
+  reset() {
+    this.hand.clear();
+    this.hasStood = false;
+  }
 }
 
 // DEALER CLASS //
