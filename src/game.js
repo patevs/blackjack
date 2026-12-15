@@ -6,7 +6,7 @@
  *  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
  */
 
-'use-strict'
+// 'use-strict'
 
 // IMPORTS //
 
@@ -19,21 +19,24 @@
 
 // Deck of cards
 // const doc = require('./deck');
-import * as doc from '../src/deck.js';
+import * as doc from './deck.js';
 // import randomizedDeck from '../src/deck.js';
-// import { Deck } from './deck.js';
 
 // Player model
 // const Dealer = require('./player').Dealer;
 // const Player = require('./player').Player;
-import { Dealer, Player } from './player.js';
+// import { Dealer, Player } from './player.js';
+
+import { Deck } from './deck.js';
+import { Player } from './player.js';
+import { Dealer } from './dealer.js';
 
 // Possible round outcomes.
-// const RESULTS = {
-//   PLAYER_WIN: 'PLAYER_WIN',
-//   DEALER_WIN: 'DEALER_WIN',
-//   DRAW: 'DRAW'
-// };
+export const RESULTS = Object.freeze({
+  PLAYER_WIN: 'PLAYER_WIN',
+  DEALER_WIN: 'DEALER_WIN',
+  DRAW: 'DRAW'
+});
 
 // Game class.
 // Responsible for coordinating the game.
@@ -52,19 +55,35 @@ import { Dealer, Player } from './player.js';
 // - Tracking the scoreboard.
 // - Supporting multiple rounds.
 class Game {
-  constructor() {
+  constructor(playerName = 'Player', deckFactory = () => new Deck()) {
+    // Inject the deck factory through the constructor.
+    // This makes it possible to substitute predictable
+    // decks during automated tests.
+    this.deckFactory = deckFactory;
+
     // Current card deck
+    this.deck = null;
     this._deck = doc.randomizedDeck();
     // Computer participant
     this._dealer = new Dealer();
+    this.dealer = new Dealer();
     // Human participant
     this._player = new Player();
+    this.player = new Player(playerName);
+
+    // Whether a round is in progress
+    this.roundActive = false;
+    // Current round outcome
+    this.result = null;
+
     // Session statistics
     // this.scoreboard = new Scoreboard();
-    // Whether a round is in progress
-    // this.roundActive = false;
-    // Current round outcome
-    // this.result = null;
+    this.scoreboard = {
+      totalRounds: 0,
+      playerWins: 0,
+      dealerWins: 0,
+      draws: 0
+    };
   }
   // Functions
   play() {
@@ -102,24 +121,129 @@ class Game {
   // Start the game session
   // start() {}
   // Initialise deck, player and dealer
-  // startRound() {}
+  startRound() {
+    if (this.roundActive) {
+      throw new Error('A round is already in progress.');
+    }
+
+    this.deck = this.deckFactory();
+    this.deck.shuffle();
+
+    this.player.reset();
+    this.dealer.reset();
+
+    this.result = null;
+    this.roundActive = true;
+
+    this.dealInitialCards();
+
+    // Resolve natural Blackjack before the player acts.
+    this.checkBlackjack();
+
+    return this.result;
+  }
   // Deal two cards to each participant
-  // dealInitialCards() {}
+  dealInitialCards() {
+    // Deal alternately between player and dealer.
+    this.player.hit(this.deck);
+    this.dealer.hit(this.deck);
+    this.player.hit(this.deck);
+    this.dealer.hit(this.deck);
+  }
   // Handle initial natural Blackjack
-  // checkBlackjack() {}
+  checkBlackjack() {
+    const playerBlackjack = this.player.hasBlackjack();
+    const dealerBlackjack = this.dealer.hasBlackjack();
+    if (playerBlackjack && dealerBlackjack) {
+      return this.endRound(RESULTS.DRAW);
+    }
+    if (playerBlackjack) {
+      return this.endRound(RESULTS.PLAYER_WIN);
+    }
+    if (dealerBlackjack) {
+      return this.endRound(RESULTS.DEALER_WIN);
+    }
+    return null;
+  }
   // Process player hit
-  // playerHit() {}
+  playerHit() {
+    this.ensureActiveRound();
+
+    const card = this.player.hit(this.deck);
+
+    if (this.player.isBust()) {
+      this.endRound(RESULTS.DEALER_WIN);
+    } else if (this.player.getScore() === 21) {
+      // Automatically stand on 21.
+      this.playerStand();
+    }
+
+    return card;
+  }
   // Process player stand
-  // playerStand() {}
+  playerStand() {
+    this.ensureActiveRound();
+    this.player.stand();
+    this.dealerTurn();
+    return this.determineWinner();
+  }
   // // playerTurn() {}
   // Execute dealer behaviour
-  // dealerTurn() {}
+  dealerTurn() {
+    this.dealer.playTurn(this.deck);
+  }
   // Evaluate round outcome
-  // determineWinner() {}
+  determineWinner() {
+    if (this.player.isBust()) {
+      return RESULTS.DEALER_WIN;
+    }
+    if (this.dealer.isBust()) {
+      return RESULTS.PLAYER_WIN;
+    }
+    if (this.player.getScore() > this.dealer.getScore()) {
+      return RESULTS.PLAYER_WIN;
+    }
+    if (this.dealer.getScore() > this.player.getScore()) {
+      return RESULTS.DEALER_WIN;
+    }
+    return RESULTS.DRAW;
+  }
   // Finalise the round
-  // endRound() {}
-  // Return game statistics
-  // getScoreboard() {}
+  endRound(result) {
+    if (!this.roundActive) {
+      throw new Error('No active round to end.');
+    }
+
+    this.result = result;
+    this.roundActive = false;
+    this.scoreboard.totalRounds++;
+
+    switch (result) {
+      case RESULTS.PLAYER_WIN:
+        this.scoreboard.playerWins++;
+        break;
+      case RESULTS.DEALER_WIN:
+        this.scoreboard.dealerWins++;
+        break;
+      case RESULTS.DRAW:
+        this.scoreboard.draws++;
+        break;
+      default:
+        throw new Error(`Invalid game result: ${result}`);
+    }
+
+    return result;
+  }
+  // Returns game statistics
+  getScoreboard() {
+    return { ...this.scoreboard };
+  }
+  // Ensure there is a currently active round.
+  ensureActiveRound() {
+    if (!this.roundActive) {
+      throw new Error('There is no active round.');
+    }
+  }
   // Handle replay
   // playAgain() {}
 }
