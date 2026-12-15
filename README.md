@@ -11,6 +11,10 @@
 
 [](.)
 
+* [Configure ESLint](https://eslint.org/docs/latest/use/configure/)
+
+[](.)
+
 * [`deck-o-cards`](https://github.com/DanielDwyer/deck-o-cards)
 
 [](.)
