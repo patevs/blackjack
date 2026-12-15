@@ -28,18 +28,22 @@
 
 ```md
 .
+├── .husky               # Husky configuration
 ├── src                  # Project source code
-│   ├── game.js          # Game orchestration and round management
 │   ├── deck.js          # Deck creation, shuffling and drawing
+│   ├── game.js          # Game orchestration and round management
+│   ├── hand.js          # Hand management and score calculation
 │   └── player.js        # Player and dealer representation
 ├── tests                # Unit test cases
+├── .commitlintrc        # Commitlint configuration
 ├── .editorconfig        # Editor configuration
 ├── .gitignore           # Git ignore rules
-├── .np-config.json      # NPM publish (np) configuration
+├── .np-config.json      # NPM Publish (np) configuration
+├── eslint.config.js     # ESLint configuration
 ├── index.js             # Application entry point
 ├── LICENSE              # Project license
 ├── package.json         # NPM package configuration
-└── README.md            # Project readme
+└── README.md            # Project README
 ```
 
 ---
