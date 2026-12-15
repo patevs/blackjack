@@ -21,6 +21,7 @@
 // const doc = require('./deck');
 import * as doc from '../src/deck.js';
 // import randomizedDeck from '../src/deck.js';
+// import { Deck } from './deck.js';
 
 // Player model
 // const Dealer = require('./player').Dealer;
@@ -69,12 +70,22 @@ class Game {
     // });
     // const answer = await rl.question('Hit or stand? ');
   }
+  // Start the game session
   // start() {}
+  // Initialise deck, player and dealer
   // startRound() {}
-  // playerTurn() {}
-  // dealerTurn() {}
+  // Deal two cards to each participant
+  // dealInitialCards() {}
+  // Handle initial natural Blackjack
+  // checkBlackjack() {}
+  // // playerTurn() {}
+  // // dealerTurn() {}
+  // Evaluate round outcome
   // determineWinner() {}
+  // Finalise the round
   // endRound() {}
+  // Handle replay
+  // playAgain() {}
 }
 
 // EXPORTS //
