@@ -19,6 +19,7 @@
 		"clear": "^0.1.0"
 	},
 	"devDependencies": {
+		"@commitlint/cli": "^21.3.0",
 		"ava": "^8.6.0",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
