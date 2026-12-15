@@ -3,6 +3,7 @@
 import { Player } from './player.js';
 
 // Dealer class.
+// Represents the computer-controlled dealer.
 // The dealer shares most of the functionality of a Player.
 // However, the dealer has an additional responsibility:
 // automatically playing according to the house rules.
