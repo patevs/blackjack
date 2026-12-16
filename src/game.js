@@ -185,7 +185,11 @@ class Game {
     this.ensureActiveRound();
     this.player.stand();
     this.dealerTurn();
-    return this.determineWinner();
+
+    // We need to call `endRound()` after determining the winner.
+    // Otherwise, the result is returned but the scoreboard isn't
+    // updated and the round remains active.
+    return this.endRound(this.determineWinner());
   }
   // // playerTurn() {}
   // Execute dealer behaviour
