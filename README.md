@@ -30,10 +30,13 @@
 .
 ├── .husky               # Husky configuration
 ├── src                  # Project source code
+│   ├── dealer.js        # Represents the computer-controlled dealer
 │   ├── deck.js          # Deck creation, shuffling and drawing
+│   ├── display.js       # Console output and card formatting
 │   ├── game.js          # Game orchestration and round management
 │   ├── hand.js          # Hand management and score calculation
-│   └── player.js        # Player and dealer representation
+│   ├── input.js         # Console input and validation
+│   └── player.js        # Represents a participant in the game
 ├── tests                # Unit test cases
 ├── .commitlintrc        # Commitlint configuration
 ├── .editorconfig        # Editor configuration
