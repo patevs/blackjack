@@ -257,7 +257,8 @@ export class Display {
     this.section('SESSION SCOREBOARD');
     console.log(`Rounds played: ${totalRounds}`);
     console.log(
-      `${playerName} wins: ${playerWins} (${percentage(playerWins)})`
+      // `${playerName} wins: ${playerWins} (${percentage(playerWins)})`
+      `Player wins:   ${playerWins} (${percentage(playerWins)})`
     );
     console.log(
       `Dealer wins:   ${dealerWins} (${percentage(dealerWins)})`
