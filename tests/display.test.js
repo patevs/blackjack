@@ -172,7 +172,7 @@ test('Scoreboard displays correct win percentages', () => {
   });
 
   assert.ok(output.includes('Rounds played: 4'));
-  assert.ok(output.includes('Player wins: 2 (50.0%)'));
+  assert.ok(output.includes('Player wins:   2 (50.0%)'));
   assert.ok(output.includes('Dealer wins:   1 (25.0%)'));
   assert.ok(output.includes('Draws:         1 (25.0%)'));
 });
