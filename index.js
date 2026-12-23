@@ -111,7 +111,10 @@ async function main() {
       display.displayResult(game);
 
       // Display cumulative session statistics.
-      display.displayScoreboard(game.getScoreboard());
+      display.displayScoreboard(
+        game.getScoreboard(),
+        playerName
+      );
 
       // Ask whether to start another round.
       playing = await input.askReplay();
