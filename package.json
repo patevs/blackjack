@@ -11,6 +11,7 @@
 		"start": "node index.js",
 		"lint": "xo",
 		"test": "ava",
+		"test:integration": "node --test ./tests/integration.test.js",
 		"test:watch": "node --test --watch",
 		"updates": "npx ncu",
 		"release": "npx np"
