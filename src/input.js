@@ -3,6 +3,8 @@
 import readline from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 
+import { InputInterruptedError } from './input-interrupted-error.js';
+
 // Input class.
 // Handles console input and validation.
 //
@@ -17,25 +19,54 @@ export class Input {
       input: stdin,
       output: stdout
     });
+
+    // Closed-state flag
+    // Used to prevent the application from trying
+    // to ask questions after the readline interface
+    // has been closed.
+    this.closed = false;
+
+    // Register terminal interruption handlers.
+    this.rl.on('SIGINT', () => {
+      this.close();
+    });
+    this.rl.on('close', () => {
+      this.closed = true;
+    });
   }
 
   // Helper to prompt the user to answer a question.
   async ask(question) {
-    return this.rl.question(question);
+    if (this.closed) {
+      // throw new Error('Input interface is closed.');
+      throw new InputInterruptedError(
+        'Input stream has closed.'
+      );
+    }
+    try {
+      return await this.rl.question(question);
+    } catch (error) {
+      // Ctrl+D or another end-of-input condition.
+      if (error.code === 'ERR_USE_AFTER_CLOSE' || this.closed) {
+        // throw new Error('Input stream has closed.');
+        throw new InputInterruptedError(
+          'Input stream has closed.'
+        );
+      }
+      throw error;
+    }
   }
 
   // Prompt the user to enter their name.
   async askName() {
-    let name;
-
-    while (!name) {
-      name = (await this.ask('Enter your name: ')).trim();
-      if (!name) {
-        console.log('Please enter a valid name.');
+    while (true) {
+      const name = (await this.ask('Enter your name: ')).trim();
+      // Ensure name isn't empty
+      if (name.length > 0) {
+        return name;
       }
+      console.log('Please enter a valid name.');
     }
-
-    return name;
   }
 
   // Prompt the user to enter an action.
@@ -78,7 +109,10 @@ export class Input {
 
   // Close the readline interface.
   close() {
-    this.rl.close();
+    if (!this.closed) {
+      this.closed = true;
+      this.rl.close();
+    }
   }
 }
 

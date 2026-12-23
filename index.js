@@ -27,6 +27,8 @@ import { Game } from './src/game.js';
 import { Input } from './src/input.js';
 import { Display } from './src/display.js';
 
+import { InputInterruptedError } from './src/input-interrupted-error.js';
+
 // CONSTANTS //
 
 const log = console.log;
@@ -118,10 +120,23 @@ async function main() {
     display.goodbye(playerName);
 
   } catch (error) {
-    console.error('\nAn unexpected error occurred:', error.message);
-    process.exitCode = 1;
+    // Distinguish intentional input interruption
+    // from unexpected application errors.
+    // if (error.name === 'InputInterruptedError') {
+    if (error instanceof InputInterruptedError) {
+      console.log('\nGame interrupted. Thanks for playing!');
+    } else {
+      console.error(
+        '\nAn unexpected error occurred:',
+        error.message
+      );
+      process.exitCode = 1;
+    }
 
   } finally {
+    // Ensures the readline interface is closed whether
+    // the game finishes normally, is interrupted, or
+    // encounters an unexpected error.
     input.close();
   }
 }
